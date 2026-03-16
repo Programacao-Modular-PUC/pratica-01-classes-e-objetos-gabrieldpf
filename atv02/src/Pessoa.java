@@ -1,3 +1,5 @@
+import java.util.Calendar;
+
 public class Pessoa {
     String nome;
     String sobrenome;
@@ -5,7 +7,15 @@ public class Pessoa {
     double altura;
     double peso;
     double IMC;
+    Data dataNascimento;
 
+    public Data getData_Nascimento(){
+        return dataNascimento;
+    }
+
+    public void setData_Nascimento(Data dataNascimento){
+        this.dataNascimento = dataNascimento;
+    }
     public String getNome() {
         return nome;
     }
@@ -48,31 +58,42 @@ public class Pessoa {
         this.IMC = IMC;
     }
 
-    public Pessoa(String nome, String sobrenome, int idade, double altura, double peso, double IMC) {
+    public Pessoa(String nome, String sobrenome, Data dataNascimento, double altura, double peso) {
         this.nome = nome;
         this.sobrenome = sobrenome;
-        this.idade = idade;
+        this.dataNascimento = dataNascimento;
         this.altura = altura;
         this.peso = peso;
-        this.IMC = IMC;
+        this.idade = calcularIdade(dataNascimento);
+        calcularIMC();
     }
 
     public void calcularIMC() {
         this.IMC = this.peso / (this.altura * this.altura);
     }
-    public void InformaObesidade() {
-        if (this.IMC < 18.5) {
-            System.out.println("Abaixo do peso");
-        } else if (this.IMC >= 18.5 && this.IMC <= 24.9) {
-            System.out.println("Peso normal");
-        } else if (this.IMC >= 25 && this.IMC <= 29.9) {
-            System.out.println("Sobrepeso");
-        } else if (this.IMC >= 30 && this.IMC <= 34.9) {
-            System.out.println("Obesidade grau 1");
-        } else if (this.IMC >= 35 && this.IMC <= 39.9) {
-            System.out.println("Obesidade grau 2");
-        } else {
-            System.out.println("Obesidade grau 3");
-        }
+    public String getClassificacao() {
+        if (this.IMC < 18.5) return "Abaixo do peso";
+        if (this.IMC <= 24.9) return "Peso normal";
+        if (this.IMC <= 29.9) return "Sobrepeso";
+        if (this.IMC <= 34.9) return "Obesidade grau 1";
+        if (this.IMC <= 39.9) return "Obesidade grau 2";
+        return "Obesidade grau 3";
     }
+
+    public int calcularIdade(Data nasc) {
+        Calendar hoje = Calendar.getInstance();
+        int idadeCalculada = hoje.get(Calendar.YEAR) - nasc.ano;
+
+        if (hoje.get(Calendar.MONTH) + 1 < nasc.mes || 
+           (hoje.get(Calendar.MONTH) + 1 == nasc.mes && hoje.get(Calendar.DAY_OF_MONTH) < nasc.dia)) {
+            idadeCalculada--;
+        }
+        return idadeCalculada;
+    }
+
+    public String getNomeReferencia() {
+        return this.sobrenome + ", " + this.nome.toUpperCase();
+    }
+
+    
 }
