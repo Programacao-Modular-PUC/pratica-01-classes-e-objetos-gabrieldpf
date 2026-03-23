@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class App {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Pessoa[] cadastros = new Pessoa[10];
+        Pessoa[] cadastros = new Pessoa[10]; // Máximo 10 pessoas [cite: 16, 47]
         int totalPessoas = 0;
 
         for (int i = 0; i < 10; i++) {
@@ -13,21 +13,19 @@ public class App {
             System.out.print("Sobrenome: ");
             String sobrenome = sc.next();
 
-            // Verificação de parada: Nome + Sobrenome igual ao anterior
+            // Condição de parada: Nome + Sobrenome igual ao anterior [cite: 18, 36, 57]
             if (i > 0) {
-                String nomeAtual = nome + sobrenome;
-                String nomeAnterior = cadastros[i-1].nome + cadastros[i-1].sobrenome;
-                if (nomeAtual.equalsIgnoreCase(nomeAnterior)) {
-                    System.out.println("Nome repetido detectado. Encerrando cadastros...");
-                    break;
+                String nomeCompletoAtual = nome + sobrenome;
+                String nomeCompletoAnterior = cadastros[i-1].nome + cadastros[i-1].sobrenome;
+                if (nomeCompletoAtual.equalsIgnoreCase(nomeCompletoAnterior)) {
+                    System.out.println("Nome repetido. Encerrando cadastros...");
+                    break; 
                 }
             }
 
-            System.out.print("Dia de nascimento (DD): ");
+            System.out.print("Data de nascimento (DD MM AAAA): ");
             int dia = sc.nextInt();
-            System.out.print("Mês de nascimento (MM): ");
             int mes = sc.nextInt();
-            System.out.print("Ano de nascimento (AAAA): ");
             int ano = sc.nextInt();
             
             Data dataNasc = new Data(dia, mes, ano);
@@ -41,6 +39,8 @@ public class App {
             totalPessoas++;
         }
 
+        // Exibição dos dados conforme formato solicitado [cite: 19, 20-26]
+        System.out.println("\n--- RESULTADOS ---");
         for (int i = 0; i < totalPessoas; i++) {
             Pessoa p = cadastros[i];
             System.out.println("Cadastro " + (i + 1) + ":");
@@ -49,7 +49,7 @@ public class App {
             System.out.println("Idade: " + p.idade);
             System.out.println("Peso: " + p.peso);
             System.out.println("Altura: " + p.altura);
-            System.out.printf("IMC: %.2f\n", p.IMC);
+            System.out.printf("IMC: %.2f\n", p.imc);
             System.out.println("Classificação: " + p.getClassificacao());
             System.out.println("-------------------------");
         }
